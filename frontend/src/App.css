@@ -1,0 +1,545 @@
+/* --- 전역 스타일 --- */
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f0f2f5;
+  color: #1c1e21;
+  margin: 0;
+  padding: 0;
+}
+
+.App {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+/* --- Header --- */
+.App-header {
+  background-color: #ffffff;
+  padding: 15px 30px;
+  border-bottom: 1px solid #dce1e6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  margin-bottom: 20px;
+}
+
+.header-left h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #1877f2;
+  font-weight: 800;
+}
+
+.welcome-msg {
+  margin-left: 15px;
+  color: #65676b;
+  font-size: 0.9rem;
+}
+
+.App-header nav {
+  display: flex;
+  gap: 10px;
+}
+
+.tab-button {
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  color: #65676b;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-button:hover {
+  background-color: #f0f2f5;
+  color: #333;
+}
+
+.tab-button.active {
+  background-color: #e7f3ff;
+  color: #1877f2;
+}
+
+.logout-btn {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  background-color: #e4e6eb;
+  color: #050505;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.logout-btn:hover { background-color: #d8dadf; }
+
+/* --- Main Content --- */
+.App-main {
+  padding: 0 20px;
+}
+
+/* --- Date Selector --- */
+.date-selector-card {
+  background-color: white;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  text-align: center;
+}
+.date-selector-card h3 { margin: 0 0 15px 0; color: #444; font-size: 1.1rem; }
+
+.date-picker {
+  padding: 8px 12px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+}
+
+/* --- Forms (Health Tracker) --- */
+.forms-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+  .forms-container { grid-template-columns: 1fr; }
+}
+
+.form-card {
+  background-color: white;
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.form-card h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+  color: #333;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.edit-badge {
+  font-size: 0.8rem;
+  color: #e67e22;
+  background: #fff3e0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+/* [헬스장 입력창 디자인] */
+.input-large {
+  width: 100%;
+  padding: 14px 16px; /* 넉넉한 패딩 */
+  font-size: 1.05rem;
+  border: 1px solid #ddd; /* 연한 회색 테두리 */
+  border-radius: 8px; /* 적당히 둥근 모서리 */
+  box-sizing: border-box;
+  background-color: #fff;
+  transition: border-color 0.2s;
+}
+
+.input-large:focus {
+  border-color: #1877f2;
+  outline: none;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.add-btn { background-color: #42b72a; }
+.add-btn:hover { background-color: #36a420; }
+
+.update-btn { background-color: #f39c12; }
+.update-btn:hover { background-color: #e67e22; }
+
+.cancel-btn {
+  padding: 0 15px;
+  background-color: #f0f2f5;
+  color: #333;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cancel-btn:hover { background-color: #e4e6eb; }
+
+/* --- Logs List --- */
+.logs-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+@media (max-width: 768px) {
+  .logs-container { grid-template-columns: 1fr; }
+}
+
+.log-card {
+  background-color: white;
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.log-card h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #555;
+  font-size: 1.1rem;
+}
+
+.log-card ul {
+  padding: 0;
+  list-style: none;
+}
+
+.log-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.log-item:last-child { border-bottom: none; }
+
+.log-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.log-name {
+  font-weight: 600;
+  color: #333;
+  font-size: 1rem;
+}
+
+.log-val {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.item-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.icon-btn {
+  background: white;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.icon-btn:hover { background-color: #f0f0f0; }
+
+.empty-msg {
+  text-align: center;
+  color: #999;
+  padding: 20px;
+}
+
+/* --- Auth --- */
+.auth-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #f0f2f5;
+}
+
+.auth-card {
+  background: white;
+  padding: 40px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 350px;
+  text-align: center;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.auth-card button {
+  width: 100%;
+  padding: 12px;
+  background-color: #1877f2;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.toggle-auth {
+  margin-top: 20px;
+  color: #1877f2;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+/* --- Tab Hiding --- */
+.tab-content.hidden { display: none; }
+
+
+/* ========================================= */
+/* [최종 수정] CHAT UI (스크롤바 제거 + 정렬) */
+/* ========================================= */
+
+.chat-card {
+  background: white;
+  border: 1px solid #ddd; 
+  border-radius: 8px;
+  height: 75vh;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin-top: 10px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+/* 채팅 헤더 */
+.chat-header {
+  padding: 15px 20px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+}
+
+.chat-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #333;
+  font-weight: bold;
+}
+
+.status-dot {
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+.status-dot.online { color: #2e7d32; }
+.status-dot.offline { color: #c62828; }
+
+
+/* 메시지 리스트 영역 */
+.chat-messages {
+  flex: 1;
+  /* [수정] 가로 스크롤바 제거 */
+  overflow-x: hidden; 
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px; 
+  background-color: #f4f6f8; /* 배경색 차분하게 */
+}
+
+.chat-placeholder {
+  text-align: center;
+  color: #555;
+  margin-top: 40%;
+  font-size: 0.95rem;
+  background-color: rgba(255,255,255,0.8);
+  padding: 10px 20px;
+  border-radius: 15px;
+  align-self: center;
+}
+
+/* 메시지 행 (아이콘 + 말풍선) */
+.message-row {
+  display: flex;
+  width: 100%;
+  align-items: flex-start; 
+}
+/* [수정] 확실한 정렬 보장 */
+.message-row.user { justify-content: flex-end; }
+.message-row.ai { justify-content: flex-start; }
+
+.msg-icon {
+  font-size: 1.8rem; 
+  margin: 0 8px;
+  line-height: 1;
+}
+
+/* 말풍선 공통 */
+.message-bubble {
+  max-width: 70%;
+  padding: 10px 14px;
+  font-size: 1rem;
+  line-height: 1.5;
+  border-radius: 8px;
+  word-wrap: break-word;
+  position: relative;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+}
+
+/* [수정] 스크롤바 방지 핵심: 줄바꿈 강제 */
+.message-bubble pre {
+  white-space: pre-wrap; /* 줄바꿈 허용 */
+  word-wrap: break-word; /* 긴 단어 줄바꿈 */
+  overflow-wrap: break-word; /* 긴 단어 줄바꿈 */
+  margin: 0;
+  font-family: inherit;
+}
+
+/* 유저 말풍선 (오른쪽, 노란색) */
+.message-bubble.user {
+  background-color: #FEE500; 
+  color: #000000; 
+  border: none;
+}
+
+/* AI 말풍선 (왼쪽, 흰색) */
+.message-bubble.ai {
+  background-color: #FFFFFF; 
+  color: #000000;
+  border: 1px solid #eee;
+}
+
+
+/* [요청 반영] 입력창 영역 - 헬스 기록창과 '완벽히 동일'하게 수정 */
+.chat-input-area {
+  padding: 20px;
+  background-color: #fff;
+  border-top: 1px solid #ddd;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* [수정] 헬스장 입력창 (.input-large) 스타일 복사 */
+.chat-input-area input {
+  flex: 1;
+  padding: 14px 16px; /* 헬스창과 동일한 패딩 */
+  font-size: 1.05rem; /* 헬스창과 동일한 폰트 */
+  border: 1px solid #ddd; /* 헬스창과 동일한 테두리 */
+  border-radius: 8px; /* 헬스창과 동일한 둥글기 (네모난 느낌) */
+  background-color: #fff;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.chat-input-area input:focus {
+  border-color: #1877f2;
+}
+
+/* [수정] 전송 버튼도 헬스장 버튼 스타일(.action-btn)과 통일 */
+.chat-input-area button {
+  padding: 14px 20px;
+  background-color: #1877f2;
+  color: white;
+  border: none;
+  border-radius: 8px; /* 네모난 버튼 */
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.chat-input-area button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.chat-input-area button:hover:not(:disabled) {
+  background-color: #155db0;
+}
+/* ... (기존 스타일 유지) ... */
+
+/* [신규] 입력창과 버튼을 가로로 배치 */
+.input-with-button {
+  display: flex;
+  gap: 8px;
+}
+
+.input-with-button input {
+  flex: 1; /* 입력창이 남은 공간 차지 */
+}
+
+/* [신규] AI 자동 계산 버튼 스타일 */
+.ai-estimate-btn {
+  padding: 0 16px;
+  background: linear-gradient(135deg, #667eea, #764ba2); /* 보라색 그라데이션 */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap; /* 줄바꿈 방지 */
+  transition: transform 0.1s, box-shadow 0.2s;
+  box-shadow: 0 4px 10px rgba(118, 75, 162, 0.3);
+}
+
+.ai-estimate-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(118, 75, 162, 0.4);
+}
+
+.ai-estimate-btn:disabled {
+  background: #d1d5db;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* [신규] 시간 표시 배지 */
+.time-badge {
+  background-color: #e3f2fd;
+  color: #1565c0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-right: 6px;
+  vertical-align: middle;
+}
